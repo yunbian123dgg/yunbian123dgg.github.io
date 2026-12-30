@@ -53,9 +53,22 @@
     const menuBtn = document.getElementById("menuBtn");
     const mobileNav = document.getElementById("mobileNav");
     if (menuBtn && mobileNav) {
+      function setMenu(open) {
+        mobileNav.classList.toggle("open", open);
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
+      }
       menuBtn.addEventListener("click", () => {
-        const open = mobileNav.classList.toggle("open");
-        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        setMenu(!mobileNav.classList.contains("open"));
+      });
+      mobileNav.addEventListener("click", (event) => {
+        if (event.target.closest("a")) setMenu(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && mobileNav.classList.contains("open")) {
+          setMenu(false);
+          menuBtn.focus();
+        }
       });
     }
 
@@ -79,6 +92,7 @@
     const searchOverlay = document.getElementById("searchOverlay");
     const searchInput = document.getElementById("searchInput");
     const searchResults = document.getElementById("searchResults");
+    let searchTrigger = null;
 
     function renderSearch(query) {
       if (!searchResults) return;
@@ -108,18 +122,24 @@
 
     function openSearch() {
       if (!searchOverlay) return;
+      searchTrigger = document.activeElement;
       searchOverlay.classList.add("open");
       renderSearch(searchInput ? searchInput.value : "");
       setTimeout(() => searchInput && searchInput.focus(), 40);
     }
 
     function closeSearch() {
-      if (!searchOverlay) return;
+      if (!searchOverlay || !searchOverlay.classList.contains("open")) return;
       searchOverlay.classList.remove("open");
+      if (searchTrigger && typeof searchTrigger.focus === "function") searchTrigger.focus();
     }
 
     document.querySelectorAll("[data-search-open]").forEach((btn) => {
       btn.addEventListener("click", openSearch);
+    });
+
+    document.querySelectorAll("[data-search-close]").forEach((btn) => {
+      btn.addEventListener("click", closeSearch);
     });
 
     if (searchOverlay) {
@@ -135,7 +155,6 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeSearch();
-        if (mobileNav) mobileNav.classList.remove("open");
       } else if (e.key === "/" && !["INPUT", "TEXTAREA"].includes((document.activeElement || {}).tagName)) {
         e.preventDefault();
         openSearch();
@@ -232,8 +251,12 @@
 
       filterTabs.forEach((tab) => {
         tab.addEventListener("click", () => {
-          filterTabs.forEach((t) => t.classList.remove("active"));
+          filterTabs.forEach((t) => {
+            t.classList.remove("active");
+            t.setAttribute("aria-pressed", "false");
+          });
           tab.classList.add("active");
+          tab.setAttribute("aria-pressed", "true");
           renderPosts(tab.getAttribute("data-filter"));
         });
       });

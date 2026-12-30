@@ -3,6 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var theme = localStorage.getItem("yunbian_blog_theme");
+      if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  </script>
   <title>云边承诺的海 · 个人博客预览</title>
   <meta name="description" content="云边承诺的海的个人博客排版预览，记录光影、阅读与偶尔停下来的思考。">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -17,7 +25,7 @@
       </a>
       <div class="header-right">
         <nav class="site-nav" aria-label="主导航">
-          <a class="nav-link active" href="index.html">首页</a>
+          <a class="nav-link active" aria-current="page" href="index.html">首页</a>
           <a class="nav-link" href="archive.html">归档</a>
           <a class="nav-link" href="about.html">关于</a>
         </nav>
@@ -46,7 +54,7 @@
   </header>
 
   <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航">
-    <a class="nav-link active" href="index.html">首页</a>
+    <a class="nav-link active" aria-current="page" href="index.html">首页</a>
     <a class="nav-link" href="archive.html">归档</a>
     <a class="nav-link" href="about.html">关于</a>
   </nav>
@@ -105,11 +113,11 @@
       <section class="posts-section" aria-label="最新文章">
         <div class="section-head">
           <h2 class="section-title">近期文章</h2>
-          <div class="filter-tabs" role="tablist" aria-label="文章分类筛选">
-            <button class="filter-tab active" type="button" data-filter="全部">全部</button>
-            <button class="filter-tab" type="button" data-filter="随笔">随笔</button>
-            <button class="filter-tab" type="button" data-filter="笔记">笔记</button>
-            <button class="filter-tab" type="button" data-filter="光影">光影</button>
+          <div class="filter-tabs" role="group" aria-label="文章分类筛选">
+            <button class="filter-tab active" type="button" data-filter="全部" aria-pressed="true">全部</button>
+            <button class="filter-tab" type="button" data-filter="随笔" aria-pressed="false">随笔</button>
+            <button class="filter-tab" type="button" data-filter="笔记" aria-pressed="false">笔记</button>
+            <button class="filter-tab" type="button" data-filter="光影" aria-pressed="false">光影</button>
           </div>
         </div>
         <div class="post-list" id="postList"></div>
@@ -143,8 +151,8 @@
           <circle cx="11" cy="11" r="7"></circle>
           <path d="M20 20l-3.5-3.5"></path>
         </svg>
-        <input class="search-input" id="searchInput" type="search" placeholder="搜索标题、分类或正文关键词…" autocomplete="off">
-        <span class="search-kbd">ESC</span>
+        <input class="search-input" id="searchInput" type="search" aria-label="搜索文章" placeholder="搜索标题、分类或正文关键词…" autocomplete="off">
+        <button class="search-kbd" type="button" data-search-close aria-label="关闭搜索">关闭 <span aria-hidden="true">ESC</span></button>
       </div>
       <div class="search-results" id="searchResults"></div>
     </div>

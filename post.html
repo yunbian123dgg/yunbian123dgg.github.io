@@ -3,6 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var theme = localStorage.getItem("yunbian_blog_theme");
+      if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  </script>
   <title>文章阅读 · 云边承诺的海</title>
   <meta name="description" content="云边承诺的海 · 文章阅读页排版预览。">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -75,8 +83,8 @@
           <circle cx="11" cy="11" r="7"></circle>
           <path d="M20 20l-3.5-3.5"></path>
         </svg>
-        <input class="search-input" id="searchInput" type="search" placeholder="搜索标题、分类或正文关键词…" autocomplete="off">
-        <span class="search-kbd">ESC</span>
+        <input class="search-input" id="searchInput" type="search" aria-label="搜索文章" placeholder="搜索标题、分类或正文关键词…" autocomplete="off">
+        <button class="search-kbd" type="button" data-search-close aria-label="关闭搜索">关闭 <span aria-hidden="true">ESC</span></button>
       </div>
       <div class="search-results" id="searchResults"></div>
     </div>
