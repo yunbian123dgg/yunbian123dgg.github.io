@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于 · 云边承诺的海</title>
+  <meta name="description" content="关于云边承诺的海与这座个人博客预览站。">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-avatar" src="assets/avatar.png" alt="云边承诺的海 头像" width="28" height="28">
+        <span>云边承诺的海</span>
+      </a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="主导航">
+          <a class="nav-link" href="index.html">首页</a>
+          <a class="nav-link" href="archive.html">归档</a>
+          <a class="nav-link active" href="about.html">关于</a>
+        </nav>
+        <button class="icon-btn" type="button" data-search-open aria-label="搜索文章" title="搜索文章（快捷键 /）">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色主题" title="切换深浅色主题">
+          <svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+          <svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航">
+    <a class="nav-link" href="index.html">首页</a>
+    <a class="nav-link" href="archive.html">归档</a>
+    <a class="nav-link active" href="about.html">关于</a>
+  </nav>
+
+  <main>
+    <div class="reading-container">
+      <section class="page-hero">
+        <h1 class="page-title">关于</h1>
+        <p class="page-desc">一段简短的留白，等待换上真正属于你的自我介绍。</p>
+      </section>
+
+      <div class="about-card">
+        <img class="about-avatar" src="assets/avatar.png" alt="云边承诺的海 头像" width="92" height="92">
+        <div>
+          <h2 class="about-name">云边承诺的海</h2>
+          <p class="about-tagline">这里是一段占位简介：你可以在定稿后写下自己喜欢的东西、常写的话题，或者只留下一句喜欢的话。</p>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>这座个人博客目前处于<strong>预览状态</strong>。整体视觉围绕你上传的黑白线稿头像展开：柔和的纸白底色、克制的墨线轮廓，再取一抹眼眸中的灰蓝作为交互与点缀色，希望它安静、通透，读起来没有负担。</p>
+
+        <div class="about-grid">
+          <div class="info-box">
+            <h3>纯静态 · 易迁移</h3>
+            <p>站点只包含 HTML、CSS、JavaScript 与本地图片，不依赖任何第三方构建工具，后续可直接放到静态托管空间使用。</p>
+          </div>
+          <div class="info-box">
+            <h3>浅色与深色双主题</h3>
+            <p>点击右上角的图标即可切换日间纸白与夜间深海灰蓝两种配色，阅读进度条与搜索框均已内置。</p>
+          </div>
+          <div class="info-box">
+            <h3>内容随时可替换</h3>
+            <p>首页、归档与文章页的内容统一读取自 <code>posts-data.js</code>，只需修改这一份文件即可增删文章和碎碎念。</p>
+          </div>
+          <div class="info-box">
+            <h3>注重隐私</h3>
+            <p>当前公开页面未写入邮箱、手机号或任何私密信息。如果你希望以后加上社交链接，也可以再单独补充。</p>
+          </div>
+        </div>
+
+        <p>如果你看过之后觉得整体气质合适，或者想微调配色、栏目、字体和交互，告诉我你的想法就可以继续改。</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 云边承诺的海 · 个人博客排版预览</div>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="archive.html">归档</a>
+        <button type="button" data-scroll-top>回到顶部 ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="搜索文章">
+    <div class="search-panel">
+      <div class="search-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="搜索标题、分类或正文关键词…" autocomplete="off">
+        <span class="search-kbd">ESC</span>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="posts-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
